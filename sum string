@@ -1,0 +1,13 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    string w;
+    int sum = 0;
+
+    while (cin >> w) {          // читаем слова по одному
+        sum += stoi(w);         // превращаем слово в число
+    }
+
+    cout << sum;
+}
