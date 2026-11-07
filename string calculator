@@ -1,0 +1,50 @@
+#include <iostream>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+string w[10]={"ZER","ONE","TWO","THR","FOU","FIV","SIX","SEV","EIG","NIN"};
+
+long long dec(string s){
+    long long r=0;
+    for(int i=0;i+2<s.size();i+=3){
+        string t=s.substr(i,3);          // внутри цикла
+        for(int d=0;d<10;d++){
+            if(w[d]==t){
+                r=r*10+d;
+            }
+        }
+    }
+    return r;                            // после цикла
+}
+
+void ujs(){
+    string s;
+    cin>>s;
+    int e=s.find_first_of("+-*/");
+    long long a=dec(s.substr(0,e)), b=dec(s.substr(e+1));
+    long long x;
+    if(s[e]=='+'){
+        x=a+b;
+    }else if(s[e]=='-'){
+        x=a-b;
+    }else if(s[e]=='*'){
+        x=a*b;
+    }else{
+        x=a/b;
+    }
+    string r="";
+    if(x==0){
+        r=w[0];
+    }
+    while(x>0){
+        r=w[x%10]+r;
+        x/=10;
+    }
+    cout<<r;
+}
+
+int main(){
+    ujs();
+    return 0;
+}
