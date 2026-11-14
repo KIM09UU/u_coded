@@ -1,0 +1,30 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+bool isPerfect(int n) {
+    if (n < 2) return false;           // 1 has no proper divisors that sum to 1
+    int sum = 1;                       // 1 divides every n > 1
+    for (int d = 2; (long long)d * d <= n; d++) {
+        if (n % d == 0) {
+            sum += d;                  // the small divisor
+            if (d != n / d) sum += n / d;   // the paired large divisor
+        }
+    }
+    return sum == n;
+}
+
+vector<int> perfectUpTo(int N) {
+    vector<int> res;
+    for (int i = 1; i <= N; i++) {
+        if (isPerfect(i)) res.push_back(i);   // reuse the first function
+    }
+    return res;
+}
+
+int main() {
+    int N;
+    cin >> N;
+    vector<int> r = perfectUpTo(N);
+    for (int x : r) cout << x << " ";
+}
