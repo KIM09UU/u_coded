@@ -1,0 +1,27 @@
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    set<int> s;
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        s.insert(x);
+    }
+
+    int mn = *s.begin();     // ең кіші сан
+    int mx = *s.rbegin();    // ең үлкен сан
+
+    for (int i = mn; i <= mx; i++) {
+        if (s.find(i) == s.end()) { /s.end()   jok bolsa
+            cout << i << " ";
+        }
+    }
+    cout << endl;
+
+    return 0;
+}
