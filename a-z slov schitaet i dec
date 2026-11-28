@@ -1,0 +1,23 @@
+#include <iostream>
+#include <map>
+#include <vector>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+bool cmp(const pair<string, int>& a, const pair<string, int>& b) {
+    if (a.second != b.second) return a.second > b.second; // количество по убыванию
+    return a.first < b.first;                             // слова по алфавиту
+}
+
+int main() {
+    map<string, int> mp;
+    string s;
+    while (cin >> s) mp[s]++;
+
+    vector<pair<string, int>> v(mp.begin(), mp.end());
+    sort(v.begin(), v.end(), cmp);
+
+    for (auto &p : v) cout << p.first << " " << p.second << "\n";
+    return 0;
+}
